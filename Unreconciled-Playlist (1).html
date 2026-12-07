@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10221b">
+  <meta name="description" content="A seven-track playlist inspired by Jesse Wente's Unreconciled.">
+  <title>Unreconciled | Seven-Track Playlist</title>
+  <style>
+    :root {
+      --forest:#10221b; --forest-2:#19352a; --cream:#f4f1e9; --paper:#fffdf8;
+      --ink:#1d2923; --muted:#65736a; --gold:#e2c58e; --rust:#c97856;
+      --line:#e4ded2; --soft:#f0ece2; --white:#fff;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:var(--cream);color:var(--ink);font-family:Arial,Helvetica,sans-serif;line-height:1.55}
+    button,a{font:inherit}
+    a{color:inherit}
+    .topbar{position:sticky;top:0;z-index:10;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px max(18px,calc((100vw - 1180px)/2));background:rgba(16,34,27,.97);color:var(--white);border-bottom:1px solid rgba(255,255,255,.12)}
+    .brand{display:flex;align-items:center;gap:11px;text-decoration:none;min-width:0}
+    .brand-mark{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(145deg,var(--gold),var(--rust));color:var(--forest);font-weight:900;font-size:18px;flex:0 0 auto}
+    .brand-name{font-family:Georgia,serif;font-size:20px;letter-spacing:.02em}
+    .brand-sub{display:block;color:#b8c7be;font-size:10px;letter-spacing:.08em;text-transform:uppercase}
+    .track-count{padding:6px 10px;border:1px solid rgba(226,197,142,.45);border-radius:99px;color:var(--gold);font-size:10px;font-weight:800;letter-spacing:.1em;white-space:nowrap}
+    .hero{padding:46px 20px 34px;background:var(--forest);color:var(--white)}
+    .hero-inner{max-width:1180px;margin:auto}
+    .eyebrow{color:var(--gold);font-size:10px;font-weight:800;letter-spacing:.2em;text-transform:uppercase}
+    h1{margin:12px 0 12px;font-family:Georgia,serif;font-size:clamp(38px,6vw,66px);font-weight:500;line-height:1.03;letter-spacing:-.03em}
+    h1 em{color:var(--gold);font-weight:500}
+    .hero-copy{max-width:700px;margin:0;color:#c4d0c9;font-size:14px;line-height:1.75}
+    .progression{margin-top:19px;color:#e4c991;font-size:11px;line-height:1.7}
+    main{max-width:1180px;margin:0 auto;padding:32px 20px 60px}
+    .section-head{display:flex;justify-content:space-between;align-items:end;gap:18px;margin-bottom:16px}
+    .section-head h2,.rationale-head h2{margin:0;font-family:Georgia,serif;font-size:30px;font-weight:500}
+    .section-head p{margin:0;color:var(--muted);font-size:11px;max-width:420px}
+    .layout{display:grid;grid-template-columns:310px minmax(0,1fr);gap:16px;align-items:start}
+    .playlist{padding:16px;border-radius:20px;background:var(--forest);color:var(--white)}
+    .playlist-head{display:flex;align-items:center;justify-content:space-between;padding:0 2px 12px;border-bottom:1px solid rgba(255,255,255,.13)}
+    .playlist-head h3{margin:0;font-size:11px;text-transform:uppercase;letter-spacing:.15em}
+    .playlist-sub{margin:10px 2px 12px;color:#a8b8af;font-size:10px}
+    .track-list{display:grid;gap:6px}
+    .track-button{width:100%;display:grid;grid-template-columns:34px minmax(0,1fr);align-items:center;gap:10px;padding:9px 8px;border:1px solid transparent;border-radius:12px;background:transparent;color:#edf2ee;text-align:left;cursor:pointer;transition:background .18s,border-color .18s}
+    .track-button:hover{background:rgba(255,255,255,.07)}
+    .track-button[aria-pressed="true"]{background:rgba(226,197,142,.13);border-color:rgba(226,197,142,.45)}
+    .track-index{width:32px;height:32px;display:grid;place-items:center;border-radius:10px;background:rgba(226,197,142,.15);color:var(--gold);font-family:Georgia,serif;font-size:14px}
+    .track-button[aria-pressed="true"] .track-index{background:var(--gold);color:var(--forest)}
+    .track-name{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px;font-weight:700}
+    .track-artist{display:block;margin-top:2px;color:#aebdb4;font-size:10px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+    .detail{min-width:0;display:grid;gap:13px}
+    .selected{display:grid;grid-template-columns:190px minmax(0,1fr);gap:20px;align-items:center;padding:21px;border-radius:20px;background:var(--forest-2);color:var(--white)}
+    .cover{position:relative;aspect-ratio:1;border-radius:16px;overflow:hidden;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 70% 22%,rgba(226,197,142,.55),transparent 30%),radial-gradient(circle at 20% 80%,rgba(201,120,86,.45),transparent 36%),linear-gradient(145deg,#284a3a,#0d1c16);border:1px solid rgba(255,255,255,.16)}
+    .cover::before{content:"";position:absolute;width:72%;aspect-ratio:1;border-radius:50%;border:1px solid rgba(255,255,255,.22);box-shadow:0 0 0 10px rgba(255,255,255,.035),0 0 0 24px rgba(255,255,255,.025),inset 0 0 0 16px rgba(255,255,255,.035)}
+    .cover::after{content:"";position:absolute;width:17%;aspect-ratio:1;border-radius:50%;background:var(--gold);box-shadow:0 0 0 5px rgba(16,34,27,.3)}
+    .cover-number{position:absolute;z-index:1;left:14px;top:12px;color:rgba(255,255,255,.85);font-family:Georgia,serif;font-size:13px}
+    .cover-label{position:absolute;z-index:1;bottom:12px;left:14px;right:14px;color:#fff;font-size:9px;font-weight:800;letter-spacing:.18em;text-align:center}
+    .now-label{color:var(--gold);font-size:9px;font-weight:800;letter-spacing:.18em;text-transform:uppercase}
+    .track-position{margin-top:8px;color:#aebdb4;font-size:10px}
+    .selected h2{margin:5px 0 2px;font-family:Georgia,serif;font-size:clamp(27px,3vw,39px);font-weight:500;line-height:1.12}
+    .artist{color:#c4d0c9;font-size:13px}
+    .theme{display:inline-block;margin-top:12px;padding:5px 9px;border:1px solid rgba(226,197,142,.38);border-radius:99px;color:var(--gold);font-size:9px;font-weight:700;letter-spacing:.05em}
+    .book-ref{margin-top:10px;color:#aebdb4;font-size:10px}
+    .spotify-button{display:inline-flex;align-items:center;gap:8px;margin-top:17px;padding:10px 15px;border:0;border-radius:99px;background:#1ed760;color:#10221b;text-decoration:none;font-size:11px;font-weight:800;transition:filter .15s,transform .15s}
+    .spotify-button:hover{filter:brightness(1.08);transform:translateY(-1px)}
+    .spotify-mark{width:16px;height:16px;display:inline-grid;place-items:center;border:1.5px solid currentColor;border-radius:50%;font-size:10px;line-height:1}
+    .analysis-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    .analysis-card{padding:18px 19px;border:1px solid var(--line);border-radius:16px;background:var(--paper)}
+    .card-label{margin-bottom:7px;color:#a45f42;font-size:9px;font-weight:800;letter-spacing:.16em;text-transform:uppercase}
+    .analysis-card h3{margin:0 0 7px;font-family:Georgia,serif;font-size:19px;font-weight:500}
+    .analysis-card p{margin:0;color:#526057;font-size:11px;line-height:1.75}
+    .track-controls{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:2px 1px}
+    .track-status{margin:0;color:#6b786f;font-size:10px}
+    .control-group{display:flex;gap:7px}
+    .control{padding:8px 12px;border:1px solid #d8d2c6;border-radius:99px;background:transparent;color:#334139;font-size:10px;font-weight:700;cursor:pointer}
+    .control:hover{background:#fff}
+    .rationale-section{margin-top:48px}
+    .rationale-head{display:flex;justify-content:space-between;align-items:end;gap:18px;margin-bottom:14px}
+    .rationale-head p{max-width:400px;margin:0;color:var(--muted);font-size:11px}
+    .rationale-paper{padding:clamp(20px,3.5vw,42px);border:1px solid #ddd6c9;border-radius:19px;background:var(--paper);box-shadow:0 12px 30px rgba(50,40,25,.05)}
+    .doc-kicker{color:#a45f42;font-size:9px;font-weight:800;letter-spacing:.18em;text-transform:uppercase}
+    .rationale-paper h3{margin:10px 0 5px;font-family:Georgia,serif;font-size:27px;font-weight:500}
+    .byline{padding-bottom:16px;border-bottom:1px solid var(--line);color:#78847b;font-size:10px}
+    .intro{margin:19px 0 20px;color:#3f4c44;font-size:12px;line-height:1.8}
+    .rationale-entry{display:grid;grid-template-columns:36px minmax(0,1fr);gap:12px;padding:15px 0;border-top:1px solid #ece7de}
+    .rationale-num{width:31px;height:31px;display:grid;place-items:center;border-radius:10px;background:var(--forest);color:var(--gold);font-family:Georgia,serif;font-size:14px}
+    .rationale-entry h4{margin:0 0 2px;font-family:Georgia,serif;font-size:18px;font-weight:600}
+    .rationale-artist{margin:0 0 7px;color:#a45f42;font-size:10px;font-weight:700}
+    .rationale-entry p{margin:0;color:#4d5b52;font-size:11px;line-height:1.75}
+    .conclusion{margin-top:18px;padding:16px 18px;border-left:3px solid var(--rust);border-radius:0 10px 10px 0;background:var(--soft);color:#35443b;font-size:11px;line-height:1.8}
+    .rationale-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+    .action-button{padding:10px 14px;border:0;border-radius:99px;background:var(--forest);color:#fff;font-size:10px;font-weight:800;cursor:pointer}
+    .action-button:hover{background:#244a39}
+    .toast{position:fixed;right:18px;bottom:18px;z-index:20;padding:11px 14px;border-radius:10px;background:#19362a;color:#fff;font-size:11px;box-shadow:0 10px 30px rgba(0,0,0,.18);opacity:0;transform:translateY(10px);pointer-events:none;transition:.2s}
+    .toast.show{opacity:1;transform:translateY(0)}
+    @media(max-width:850px){.layout{grid-template-columns:1fr}.track-list{grid-template-columns:repeat(2,minmax(0,1fr))}.selected{grid-template-columns:150px minmax(0,1fr)}}
+    @media(max-width:560px){.topbar{padding:11px 14px}.brand-name{font-size:17px}.hero{padding:37px 16px 29px}main{padding:25px 13px 42px}.section-head,.rationale-head{display:block}.section-head p,.rationale-head p{margin-top:7px}.section-head h2,.rationale-head h2{font-size:27px}.track-list{grid-template-columns:1fr 1fr}.track-button{gap:7px;padding:8px 6px}.selected{grid-template-columns:1fr;gap:15px;padding:16px}.cover{max-width:150px}.analysis-grid{grid-template-columns:1fr}.track-controls{align-items:flex-start;flex-direction:column}.rationale-section{margin-top:38px}}
+    @media print{body{background:#fff}.topbar,.hero,.layout,.rationale-actions,.toast{display:none!important}main{padding:0;max-width:none}.rationale-section{margin:0}.rationale-paper{border:0;box-shadow:none;padding:0}.rationale-entry{break-inside:avoid}}
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#top" aria-label="Unreconciled playlist home">
+      <span class="brand-mark">U.</span>
+      <span><span class="brand-name">Unreconciled</span><span class="brand-sub">A seven-track memoir playlist</span></span>
+    </a>
+    <span class="track-count">7 TRACKS</span>
+  </header>
+
+  <section class="hero" id="top">
+    <div class="hero-inner">
+      <div class="eyebrow">Independent study · Literary playlist</div>
+      <h1>Seven songs.<br><em>One story reclaimed.</em></h1>
+      <p class="hero-copy">A playlist inspired by Jesse Wente's <i>Unreconciled</i>, exploring Indigenous identity, systemic profiling, personal memory, historical truth, cultural reclamation, media, and celebration.</p>
+      <div class="progression"><strong>Playlist progression:</strong> Pride → Oppression → Vulnerability → Historical truth → Reclamation → Media critique → Celebration</div>
+    </div>
+  </section>
+
+  <main>
+    <section id="playlist" aria-labelledby="playlist-heading">
+      <div class="section-head">
+        <div><div class="eyebrow" style="color:#a45f42">Explore the songs</div><h2 id="playlist-heading">The playlist</h2></div>
+        <p>Choose a song to read its connection to the memoir and open it on Spotify.</p>
+      </div>
+
+      <div class="layout">
+        <aside class="playlist" aria-label="Seven-track playlist">
+          <div class="playlist-head"><h3>Tracklist</h3><span class="track-count">01–07</span></div>
+          <p class="playlist-sub">Select any track to explore it.</p>
+          <div class="track-list" id="trackList"></div>
+        </aside>
+
+        <div class="detail">
+          <section class="selected" aria-live="polite" aria-label="Selected song">
+            <div class="cover" aria-hidden="true"><span class="cover-number" id="coverNumber">01</span><span class="cover-label">UNRECONCILED · SOUNDTRACK</span></div>
+            <div>
+              <div class="now-label">Selected track</div>
+              <div class="track-position" id="trackNumber">TRACK 01 / 07</div>
+              <h2 id="activeTitle">SKODEN</h2>
+              <div class="artist" id="activeArtist">Digging Roots</div>
+              <div class="theme" id="activeTheme">Indigenous pride &amp; resilience</div>
+              <div class="book-ref" id="activeReference">Book connection: memoir-wide framing · pp. 6–8</div>
+              <a class="spotify-button" id="spotifyButton" href="https://open.spotify.com/search/Digging%20Roots%20SKODEN" target="_blank" rel="noopener noreferrer"><span class="spotify-mark">≋</span> Open on Spotify ↗</a>
+            </div>
+          </section>
+
+          <div class="analysis-grid">
+            <article class="analysis-card">
+              <div class="card-label">Memoir connection</div>
+              <h3 id="connectionHeading">A voice on its own terms</h3>
+              <p id="connectionText">Wente presents his memoir as his own truth and argues that storytelling can challenge colonial narratives.</p>
+            </article>
+            <article class="analysis-card">
+              <div class="card-label">Why this song</div>
+              <h3 id="songHeading">An opening declaration</h3>
+              <p id="songText">The track gives the playlist a confident starting point and establishes resilience as an active, collective force.</p>
+            </article>
+          </div>
+          <div class="track-controls">
+            <p class="track-status" id="trackStatus">Showing track 1 of 7 · Indigenous pride</p>
+            <div class="control-group">
+              <button class="control" type="button" id="previousTrack">← Previous</button>
+              <button class="control" type="button" id="nextTrack">Next track →</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="rationale-section" id="rationale" aria-labelledby="rationale-title">
+      <div class="rationale-head">
+        <div><div class="eyebrow" style="color:#a45f42">Written component</div><h2 id="rationale-title">Playlist rationale</h2></div>
+        <p>The full written explanation for the seven song choices and their connections to <i>Unreconciled</i>.</p>
+      </div>
+      <article class="rationale-paper" id="rationalePaper">
+        <div class="doc-kicker">Independent study · Literary playlist</div>
+        <h3><i>Unreconciled</i>: A Seven-Track Memoir Soundtrack</h3>
+        <div class="byline">Author: Jesse Wente · Seven selected tracks · Literary and thematic analysis</div>
+        <p class="intro">This seven-track playlist interprets Jesse Wente's <i>Unreconciled</i> through music. The selections follow an emotional progression from Indigenous pride to the realities of systemic profiling and personal vulnerability, then toward historical truth, cultural reclamation, media criticism, and celebration. The songs do not all describe the same experiences as Wente. Instead, each track creates a musical point of connection with a specific idea, memory, or argument in the memoir.</p>
+
+        <div class="rationale-entry"><div class="rationale-num">01</div><div><h4>“SKODEN”</h4><div class="rationale-artist">Digging Roots · Indigenous pride, resilience, and community solidarity</div><p>“SKODEN” opens the playlist with a confident expression of Indigenous identity and collective strength. In the opening section of <i>Unreconciled</i>, Wente explains why it matters for Indigenous people to tell their own stories rather than be defined by stereotypes and colonial narratives. He also describes his work supporting Indigenous storytellers (pp. 6–8). The song sets the tone for the entire playlist: the memoir is not only about the harms caused by misrepresentation, but also about the strength involved in speaking back and asserting identity.</p></div></div>
+        <div class="rationale-entry"><div class="rationale-num">02</div><div><h4>“Protest”</h4><div class="rationale-artist">Haviah Mighty featuring Yizzy · Systemic injustice and urban profiling</div><p>Haviah Mighty's “Protest” connects to Wente's account of repeated police stops during late-night walks in Toronto. On pages 84–85, Wente describes being treated with suspicion and questioned by police while moving through his own neighbourhood. Pages 88–89 widen the discussion to police violence and the 2020 public reckoning following the deaths of Chantel Moore, Rodney Levi, and George Floyd. The song gives a forceful musical expression to the fear, frustration, and demand for accountability that connect Wente's personal account with the wider issue. The pairing is a thematic parallel, not a claim that the song retells his story.</p></div></div>
+        <div class="rationale-entry"><div class="rationale-num">03</div><div><h4>“Them Changes”</h4><div class="rationale-artist">Thundercat · Emotional vulnerability and personal memory</div><p>“Them Changes” brings the playlist from public conflict into personal vulnerability. On pages 86–87, Wente recounts walking Julie home and describes the humiliating police interaction that followed. The incident left him feeling powerless and uncertain about how to respond, and he explains how difficult it was to speak about it afterward. Thundercat's unsettled, emotionally exposed sound works as an interpretive companion to that memory. The song is not presented as a literal account of the incident; its role is to help convey the emotional weight that can remain after a painful experience.</p></div></div>
+        <div class="rationale-entry"><div class="rationale-num">04</div><div><h4>“100 Years”</h4><div class="rationale-artist">Amanda Rheaume · Generational trauma and historical truth</div><p>Amanda Rheaume's “100 Years” addresses Métis identity and history and challenges the colonial record. This perspective connects with Wente's discussion of how film and popular culture have shaped false ideas about Indigenous people. In the prologue, he explains how a stereotyped sound used to mock him at a sports event came from Hollywood representations, and he reflects on the persistence and consequences of those images (pp. 3–7). Rheaume's song adds a generational perspective to the playlist's focus on historical truth. Rheaume's Métis perspective and Wente's Anishinaabe identity are distinct; the connection is a shared concern with Indigenous history and the need to challenge colonial narratives.</p></div></div>
+        <div class="rationale-entry"><div class="rationale-num">05</div><div><h4>“Mehcinut”</h4><div class="rationale-artist">Jeremy Dutcher · Ancestral memory and language continuity</div><p>“Mehcinut” introduces cultural reclamation through ancestral memory. Wente writes about his Anishinaabe family history and the effects of assimilation and schooling on language, identity, and family knowledge (pp. 14–17). Dutcher introduces “Mehcinut” as a way of speaking across time to ancestors. It is a Wolastoqiyik death chant shaped by an archival recording. Dutcher's Wolastoqiyik identity and language are distinct from Wente's Anishinaabe identity; the connection is a respectful parallel about ancestral knowledge and cultural continuity, not a claim that the two Nations share the same history or language.</p></div></div>
+        <div class="rationale-entry"><div class="rationale-num">06</div><div><h4>“This Is America”</h4><div class="rationale-artist">Childish Gambino · Pop-culture spectacle and systemic realities</div><p>Childish Gambino's “This Is America” provides a comparative lens for thinking about entertainment, spectacle, and social violence. Wente writes about his work as a film critic and festival programmer and his commitment to making space for Indigenous storytellers. He also analyzes how popular media can distort Indigenous lives and make harmful stereotypes seem normal (pp. 5–7). The song's contrast between performance and social crisis connects with that critique by asking what audiences notice, what they overlook, and how entertainment can shape public attention. The song addresses Black American experiences; this playlist draws a thematic connection without treating those experiences as identical to Indigenous histories.</p></div></div>
+        <div class="rationale-entry"><div class="rationale-num">07</div><div><h4>“Stadium Pow Wow”</h4><div class="rationale-artist">The Halluci Nation featuring Black Bear · Contemporary Indigenous identity and cultural celebration</div><p>“Stadium Pow Wow” closes the playlist with contemporary Indigenous sound, community, and cultural continuity. It also creates a deliberate connection back to the memoir's opening. On pages 3–5, Wente recalls being mocked at a youth sports event through a stereotyped powwow-style sound and explains how that image was shaped by Hollywood. Ending with a modern powwow-inflected track transforms the meaning of that sound within the playlist: what was used to stereotype Indigenous people becomes, in this interpretation, a source of self-defined presence and celebration. This is a thematic reading of the song alongside Wente's opening story, not a claim that he discusses this recording directly.</p></div></div>
+
+        <div class="conclusion"><strong>Overall significance:</strong> The order of the tracks is intentional. The playlist begins with Indigenous pride, confronts systemic injustice and personal vulnerability, expands into historical truth and cultural reclamation, and then questions the role of media in shaping public understanding. It ends with “Stadium Pow Wow,” returning to the sports-event setting introduced at the beginning of Wente's memoir but changing the emotional meaning of the sound. Together, the songs support the memoir's broader emphasis on truth-telling, Indigenous self-determination, and the importance of Indigenous people controlling their own stories.</div>
+        <div class="rationale-actions"><button class="action-button" type="button" id="copyRationale">Copy rationale for Google Docs</button></div>
+      </article>
+    </section>
+  </main>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const tracks = [
+      {
+        title:"SKODEN", artist:"Digging Roots", theme:"Indigenous pride & resilience", short:"Pride and community", ref:"Memoir-wide framing · pp. 6–8",
+        spotify:"Digging Roots SKODEN", heading:"A voice on its own terms",
+        connection:"Wente presents his memoir as his own truth and argues that storytelling can challenge colonial narratives. He also describes his work supporting Indigenous storytellers (pp. 6–8). This track introduces the playlist's central movement: Indigenous people speaking and defining themselves rather than accepting identities imposed from outside.",
+        songHeading:"An opening declaration", song:"The track's direct, energetic stance gives the playlist a confident starting point. It establishes resilience as an active and collective force, not simply endurance in the face of injustice."
+      },
+      {
+        title:"Protest", artist:"Haviah Mighty featuring Yizzy", theme:"Systemic injustice & urban profiling", short:"Profiling and protest", ref:"Toronto police stops & 2020 reckoning · pp. 84–85, 88–89",
+        spotify:"Haviah Mighty Protest Yizzy", heading:"A city experienced through suspicion",
+        connection:"On pages 84–85, Wente describes being stopped and questioned by police during late-night walks in Toronto. Pages 88–89 widen the discussion to police violence and the 2020 public reckoning following the deaths of Chantel Moore, Rodney Levi, and George Floyd. The song's protest stance connects Wente's personal experience of racial profiling with a wider demand for accountability.",
+        songHeading:"Giving frustration a public voice", song:"The urgent tone and protest message make this track a fitting musical companion to Wente's account. It is a thematic parallel, not a claim that the song retells his specific experience."
+      },
+      {
+        title:"Them Changes", artist:"Thundercat", theme:"Emotional vulnerability & personal memory", short:"Vulnerability", ref:"The incident involving Julie · pp. 86–87",
+        spotify:"Thundercat Them Changes", heading:"The emotional aftermath",
+        connection:"On pages 86–87, Wente recounts walking Julie home and describes the humiliating police interaction that followed. The incident left him feeling powerless and uncertain about how to respond, and he explains how difficult it was to speak about it afterward. The song's emotional shifts work as an interpretive companion to that memory.",
+        songHeading:"A mood, not a retelling", song:"The song is not a literal account of Wente's experience. Its unsettled, emotionally exposed sound helps represent how a painful moment can continue to affect someone after the event itself has ended."
+      },
+      {
+        title:"100 Years", artist:"Amanda Rheaume", theme:"Generational trauma & historical truth", short:"Historical truth", ref:"Hollywood stereotypes & representation · pp. 3–7",
+        spotify:"Amanda Rheaume 100 Years", heading:"History that has not disappeared",
+        connection:"In the prologue, Wente explains how a stereotyped sound used to mock him at a sports event came from Hollywood representations. He reflects on how media images shape what non-Indigenous audiences think they know about Indigenous people and how those images can support wider colonial narratives (pp. 3–7). The song's focus on Métis identity and history broadens the playlist's attention to historical truth across generations.",
+        songHeading:"A related but distinct history", song:"Amanda Rheaume's song is rooted in Métis identity and history. Rheaume's Métis perspective and Wente's Anishinaabe identity are distinct; the pairing recognizes a shared concern with historical erasure without treating their Nations or experiences as interchangeable."
+      },
+      {
+        title:"Mehcinut", artist:"Jeremy Dutcher", theme:"Ancestral connection, language & revitalization", short:"Ancestral reclamation", ref:"Family history, assimilation & language · pp. 14–17",
+        spotify:"Jeremy Dutcher Mehcinut", heading:"Keeping language and memory alive",
+        connection:"Wente writes about his Anishinaabe family history and the effects of assimilation and schooling on language, identity, and family knowledge (pp. 14–17). These pages show how colonial systems can interrupt the passing on of culture, while also showing the importance of family memory and cultural continuity.",
+        songHeading:"Ancestral voices in the present", song:"Dutcher's “Mehcinut” draws on an archival recording and connects the present with ancestors. His Wolastoqiyik identity and language are distinct from Wente's Anishinaabe identity. The connection is a respectful parallel about ancestral knowledge and cultural continuity, not a claim that the two Nations share the same history or language."
+      },
+      {
+        title:"This Is America", artist:"Childish Gambino", theme:"Pop-culture spectacle & systemic realities", short:"Media criticism", ref:"Film criticism & Indigenous storytelling · pp. 5–7",
+        spotify:"Childish Gambino This Is America", heading:"What entertainment makes visible",
+        connection:"Wente writes about his work as a film critic and festival programmer and his commitment to making space for Indigenous storytellers. He also analyzes how popular media can distort Indigenous lives and make harmful stereotypes seem normal (pp. 5–7). The song's use of performance and spectacle alongside social crisis connects with Wente's broader media critique.",
+        songHeading:"A comparative lens", song:"“This Is America” addresses Black American experiences and U.S. racial politics. This playlist uses it as a comparative lens on media spectacle and systemic injustice, not as an equivalent or replacement for Indigenous experiences in Canada."
+      },
+      {
+        title:"Stadium Pow Wow", artist:"The Halluci Nation featuring Black Bear", theme:"Contemporary identity & cultural celebration", short:"Celebration and continuity", ref:"The opening sports-event story · pp. 3–5",
+        spotify:"The Halluci Nation Black Bear Stadium Pow Wow", heading:"Reclaiming the sound",
+        connection:"In the prologue, pages 3–5, Wente recalls being mocked at a youth sports event through a stereotyped powwow-style sound and traces that stereotype to Hollywood. Ending with a contemporary powwow-inflected track creates a deliberate thematic reversal: a sound connected to mockery in the memoir becomes, in this playlist's interpretation, an expression of Indigenous presence and self-definition.",
+        songHeading:"A powerful return to the opening", song:"The Halluci Nation's modern blend of powwow sound and electronic production presents Indigenous culture as current, evolving, and self-defined. The connection to Wente's opening story is a literary interpretation; he does not discuss this specific recording."
+      }
+    ];
+
+    const trackList = document.getElementById('trackList');
+    let currentIndex = 0;
+    function renderList(){
+      trackList.innerHTML='';
+      tracks.forEach((track,index)=>{
+        const button=document.createElement('button');
+        button.type='button'; button.className='track-button';
+        button.setAttribute('aria-pressed',index===currentIndex?'true':'false');
+        button.setAttribute('aria-label',`Select track ${index+1}: ${track.title} by ${track.artist}`);
+        const num=document.createElement('span'); num.className='track-index'; num.textContent=String(index+1).padStart(2,'0');
+        const meta=document.createElement('span');
+        const title=document.createElement('span'); title.className='track-name'; title.textContent=track.title;
+        const artist=document.createElement('span'); artist.className='track-artist'; artist.textContent=track.artist;
+        meta.append(title,artist); button.append(num,meta);
+        button.addEventListener('click',()=>selectTrack(index)); trackList.appendChild(button);
+      });
+    }
+    function selectTrack(index){
+      currentIndex=(index+tracks.length)%tracks.length;
+      const track=tracks[currentIndex]; renderList();
+      document.getElementById('coverNumber').textContent=String(currentIndex+1).padStart(2,'0');
+      document.getElementById('trackNumber').textContent=`TRACK ${String(currentIndex+1).padStart(2,'0')} / 07`;
+      document.getElementById('activeTitle').textContent=track.title;
+      document.getElementById('activeArtist').textContent=track.artist;
+      document.getElementById('activeTheme').textContent=track.theme;
+      document.getElementById('activeReference').textContent=`Book connection: ${track.ref}`;
+      document.getElementById('connectionHeading').textContent=track.heading;
+      document.getElementById('connectionText').textContent=track.connection;
+      document.getElementById('songHeading').textContent=track.songHeading;
+      document.getElementById('songText').textContent=track.song;
+      document.getElementById('trackStatus').textContent=`Showing track ${currentIndex+1} of 7 · ${track.short}`;
+      document.getElementById('spotifyButton').href=`https://open.spotify.com/search/${encodeURIComponent(track.spotify)}`;
+      document.getElementById('spotifyButton').setAttribute('aria-label',`Open ${track.title} by ${track.artist} on Spotify`);
+    }
+    document.getElementById('previousTrack').addEventListener('click',()=>selectTrack(currentIndex-1));
+    document.getElementById('nextTrack').addEventListener('click',()=>selectTrack(currentIndex+1));
+    function getRationaleText(){
+      const paper=document.getElementById('rationalePaper').cloneNode(true);
+      const actions=paper.querySelector('.rationale-actions'); if(actions) actions.remove();
+      return paper.innerText.trim();
+    }
+    function showToast(message){
+      const toast=document.getElementById('toast'); toast.textContent=message; toast.classList.add('show');
+      window.clearTimeout(showToast.timer); showToast.timer=window.setTimeout(()=>toast.classList.remove('show'),2400);
+    }
+    async function copyRationale(){
+      const text=getRationaleText();
+      try{await navigator.clipboard.writeText(text);showToast('Rationale copied. Paste it into Google Docs.');}
+      catch(error){
+        const area=document.createElement('textarea'); area.value=text; area.setAttribute('readonly','');
+        area.style.position='fixed'; area.style.opacity='0'; document.body.appendChild(area); area.select();
+        const copied=document.execCommand('copy'); area.remove();
+        showToast(copied?'Rationale copied. Paste it into Google Docs.':'Copy was blocked. Select and copy the rationale manually.');
+      }
+    }
+    document.getElementById('copyRationale').addEventListener('click',copyRationale);
+    document.addEventListener('keydown',(event)=>{
+      if(event.target.closest('input,textarea,button,a')) return;
+      if(event.key==='ArrowRight') selectTrack(currentIndex+1);
+      if(event.key==='ArrowLeft') selectTrack(currentIndex-1);
+    });
+    selectTrack(0);
+  </script>
+</body>
+</html>
